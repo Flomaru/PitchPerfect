@@ -1,15 +1,32 @@
-# Musik-Mastermind – Projekt-Dokumentation
+# Mastermind – Projekt-Dokumentation
 
 ## Projektstatus
-* **Engine / Template:** Unreal Engine (First-Person Blueprint Template)
 * **Netzwerk:** Listen Server (2 Spieler)
-* **Aktueller Stand:** Schritt 1 (Grundtypen & Data Table) abgeschlossen
+* **Aktueller Stand:** Grundtypen & Data Table abgeschlossen
 
+### Schritt 2: `BP_NoteBall_Base`, Grab & Destroy-on-Release
+* **Actor:** `BP_NoteBall_Base` mit `BallMesh`, optionaler Beschriftung und `NoteType` (`ENoteType`, `Expose on Spawn`).
+* **Darstellung:** Lädt Material und Label passend zu `NoteType` (inkl. Viertelpause `Rest`).
+* **Grab:** Line Trace aus der First-Person-Kamera führt gegriffene Kugel vor der Kamera mit (`HoldPoint`).
+* **Release:** Ohne aktiven Ziel-Slot wird die Kugel beim Loslassen per `Destroy Actor` entfernt.
+### Schritt 3: `BP_NoteSlot`, Ghost-Mesh, Snap & Composer-Audio
+* **Actor:** `BP_NoteSlot` mit `SlotIndex` (`0`–`7`), `PlacedBallMesh`, `GhostMesh`, `FeedbackIndicator` sowie replizierten Zuständen (`AssignedNote`, `bHasNote`, `FeedbackState`).
+* **Ghost-Vorschau:** Beim Anvisieren eines Slots mit gehaltener Kugel wird lokal das `GhostMesh` eingeblendet.
+* **Plug into Slot:** `Server_PlaceNoteInSlot` setzt den Slot-Zustand repliziert und zerstört die gehaltene Kugel.
+* **Audio-Isolation:** Beim Setzen durch den Composer triggert `Client_PlayNoteSound` (`Run on Owning Client`) `Play Sound 2D` ausschließlich für den Composer.
 ## Angelegte Assets
 * `Content/MusicMastermind/Content/Blueprints/ECmajor` (Enum): `C4`, `D4`, `E4`, `F4`, `G4`, `A4`, `H4`, `C5`, `Rest`
 * `Content/MusicMastermind/Content/Blueprints/ESlotFeedbackState` (Enum): `None`, `ExactMatch`, `WrongPosition`, `Absent`
 * `Content/MusicMastermind/Content/Blueprints/FNoteDefinition` (Struct): `NoteType`, `DisplayLabel`, `NoteSound`, `BallMaterial`
 * `Content/MusicMastermind/Content/Blueprints/DT_NoteDefinitions` (Data Table auf Basis `FNoteDefinition`): Zeilen `C4`–`C5` und `Rest`
+*  **Data Table `DT_NoteDefinitions`**
+* **Pfad:** `Content/Content/Blueprints/DT_NoteDefinitions`
+* **Row Structure:** `FNoteDefinition`
+* **Zeilen (`RowName` / `NoteType` / `DisplayLabel`):** `C4`, `D4`, `E4`, `F4`, `G4`, `A4`, `H4`, `C5`, `Rest` (`Pause`)
+* **Offen:** `NoteSound` und `BallMaterial` pro Zeile zuweisen.
+
+
+
 
 ## Offene Punkte / Design-Notizen
 * SoundWaves / SoundCues für C4–C5 sowie Materialien für Kugeln und Pause noch einbinden/zuweisen.
