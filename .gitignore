@@ -2,6 +2,8 @@ Binaries
 DerivedDataCache
 Intermediate
 Saved
+.gemini
+.agents
 .vscode
 .vs
 *.VC.db
