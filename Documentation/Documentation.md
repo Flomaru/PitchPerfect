@@ -14,6 +14,9 @@
 * **Ghost-Vorschau:** Beim Anvisieren eines Slots mit gehaltener Kugel wird lokal das `GhostMesh` eingeblendet.
 * **Plug into Slot:** `Server_PlaceNoteInSlot` setzt den Slot-Zustand repliziert und zerstört die gehaltene Kugel.
 * **Audio-Isolation:** Beim Setzen durch den Composer triggert `Client_PlayNoteSound` (`Run on Owning Client`) `Play Sound 2D` ausschließlich für den Composer.
+### Schritt 4: `BP_NoteDispenser`, Spawning
+* **Actor:** `BP_NoteDispenser` mit `SpawnPlane` sowie `SpawnerType` (`C4`-`C5`, Rest).
+* **Spawning:** Spawned bei Spielstart den korrespondierenden NoteBall auf der Spawnfläche.
 ## Angelegte Assets
 * `Content/MusicMastermind/Content/Blueprints/ECmajor` (Enum): `C4`, `D4`, `E4`, `F4`, `G4`, `A4`, `H4`, `C5`, `Rest`
 * `Content/MusicMastermind/Content/Blueprints/ESlotFeedbackState` (Enum): `None`, `ExactMatch`, `WrongPosition`, `Absent`
@@ -23,11 +26,12 @@
 * **Pfad:** `Content/Content/Blueprints/DT_NoteDefinitions`
 * **Row Structure:** `FNoteDefinition`
 * **Zeilen (`RowName` / `NoteType` / `DisplayLabel`):** `C4`, `D4`, `E4`, `F4`, `G4`, `A4`, `H4`, `C5`, `Rest` (`Pause`)
-* **Offen:** `NoteSound` und `BallMaterial` pro Zeile zuweisen.
+* **Blueprint `BP_NoteDispenser`**
+* **Pfad:** `Content/Blueprints/BP_NoteDispenser`
+* `Content/Media/Audio/c_major_scale/`: `C4`, `D4`, `E4`, `F4`, `G4`, `A4`, `H4`, `C5`
 
 
 
 
 ## Offene Punkte / Design-Notizen
-* SoundWaves / SoundCues für C4–C5 sowie Materialien für Kugeln und Pause noch einbinden/zuweisen.
 * Nächster Schritt: Test-Level mit zwei getrennten Räumen, einseitig transparenter Wand und Spawnpoints aufbauen (oder direkt mit `BP_NoteBall_Base` starten).
