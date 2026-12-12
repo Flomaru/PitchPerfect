@@ -29,9 +29,20 @@
 * **Blueprint `BP_NoteDispenser`**
 * **Pfad:** `Content/Blueprints/BP_NoteDispenser`
 * `Content/Media/Audio/c_major_scale/`: `C4`, `D4`, `E4`, `F4`, `G4`, `A4`, `H4`, `C5`
+### Grab-Logik im `BP_FirstPersonCharacter` (Schritt 2)
+
+#### Funktionsweise der Logik
+1. **Blickprüfung (Line Trace):** Ausgehend von der `FirstPersonCamera` wird entlang des `Forward Vector` (Distanz `300`) ein `Line Trace by Channel` (`Visibility`) ausgeführt, um ein Objekt vor dem Spieler zu erfassen.
+2. **Typ- und Zustandscheck:** Der getroffene Actor wird per `Cast To BP_NoteBall_Base` geprüft. Über eine `Branch`-Node (`NOT Is Grabbed`) wird sichergestellt, dass nur nicht bereits gegriffene Kugeln aufgenommen werden.
+3. **Referenz speichern:** Die getroffene Kugel wird auf dem Charakter in `Grabbed Ball` gespeichert und `Is Grabbed` auf `true` gesetzt
+4. **An `HoldPoint` heften:** Über `Get Component by Class` (`Static Mesh Component`) wird der Kugel-Mesh ermittelt und per `Attach Component To Component` an `HoldPoint` geheftet (`Location Rule: Snap to Target`, `Rotation Rule: Snap to Target`, `Scale Rule: Keep World`)
+
+#### Zu beachtende Dinge (Reihenfolge & Setup)
+* **Reihenfolge der Zustandssetzung:** `Is Grabbed` und `Grabbed Ball` werden vor dem eigentlichen `Attach Component To Component` gesetzt, damit der Zustand konsistent ist, bevor das Mesh an `HoldPoint` snappt. Beim späteren Loslassen bzw. Zerstören (`Destroy Actor`) muss `Grabbed Ball` zwingend wieder auf `None` zurückgesetzt werden, damit kein veralteter Zeiger erneutes Greifen blockiert.
+* **Charakter- vs. Ball-Variablen:** Sicherstellen, dass `Grabbed Ball` als Variable am `BP_FirstPersonCharacter` liegt (und nicht versehentlich auf dem Ball), damit Release- und Snap-Logik im Charakter jederzeit darauf zugreifen können.
+* **Hierarchie von `HoldPoint`:** `HoldPoint` sollte als Child-Component unter `FirstPersonCamera` liegen (nicht nur auf gleicher Ebene daneben), damit die gehaltene Kugel Blickbewegungen der Kamera sauber folgt.
+* **Physik & Attachment-Regeln:** Falls `BallMesh` Physik simuliert, diese vor dem Anhängen deaktivieren (`Set Simulate Physics (false)`) bzw. `Weld Simulated Bodies` passend zum gewählten Setup prüfen.
 
 
 
-
-## Offene Punkte / Design-Notizen
-* Nächster Schritt: Test-Level mit zwei getrennten Räumen, einseitig transparenter Wand und Spawnpoints aufbauen (oder direkt mit `BP_NoteBall_Base` starten).
+ 
