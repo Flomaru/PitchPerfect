@@ -17,6 +17,9 @@
 ### Schritt 4: `BP_NoteDispenser`, Spawning
 * **Actor:** `BP_NoteDispenser` mit `SpawnPlane` sowie `SpawnerType` (`C4`-`C5`, Rest).
 * **Spawning:** Spawned bei Spielstart den korrespondierenden NoteBall auf der Spawnfläche.
+### Schritt 5: `BP_SoundButton`, Abspielen der Sounds
+* **Actor:** `BP_SoundButton` mit einem `PlayButton` sowie einem `NoteSounds` Array.
+* **Abspielen:** Wenn eine Note in den `BP_NoteSlot` gelegt wird, wird der zugehörige Sound in `NoteSounds` gespeichert. Mittels Interaction in `BP_FirstPersonCharacter` mit dem `PlayButton` kann die Seqeunz abgespielt werden.
 ## Angelegte Assets
 * `Content/MusicMastermind/Content/Blueprints/ECmajor` (Enum): `C4`, `D4`, `E4`, `F4`, `G4`, `A4`, `H4`, `C5`, `Rest`
 * `Content/MusicMastermind/Content/Blueprints/ESlotFeedbackState` (Enum): `None`, `ExactMatch`, `WrongPosition`, `Absent`
@@ -28,12 +31,15 @@
 * **Zeilen (`RowName` / `NoteType` / `DisplayLabel`):** `C4`, `D4`, `E4`, `F4`, `G4`, `A4`, `H4`, `C5`, `Rest` (`Pause`)
 * **Blueprint `BP_NoteDispenser`**
 * **Pfad:** `Content/Blueprints/BP_NoteDispenser`
-* `Content/Media/Audio/c_major_scale/`: `C4`, `D4`, `E4`, `F4`, `G4`, `A4`, `H4`, `C5`
-### Grab-Logik im `BP_FirstPersonCharacter` (Schritt 2)
+* `Content/Media/Audio/CMajorScale/`: `C4`, `D4`, `E4`, `F4`, `G4`, `A4`, `H4`, `C5`, `Rest`
+* **Blueprint `BP_SoundButton`**
+* **Pfad:** `Content/Blueprints/BP_SoundButton`
+
+### Interaction-Logik im `BP_FirstPersonCharacter` (Schritt 2 und 5)
 
 #### Funktionsweise der Logik
 1. **Blickprüfung (Line Trace):** Ausgehend von der `FirstPersonCamera` wird entlang des `Forward Vector` (Distanz `300`) ein `Line Trace by Channel` (`Visibility`) ausgeführt, um ein Objekt vor dem Spieler zu erfassen.
-2. **Typ- und Zustandscheck:** Der getroffene Actor wird per `Cast To BP_NoteBall_Base` geprüft. Über eine `Branch`-Node (`NOT Is Grabbed`) wird sichergestellt, dass nur nicht bereits gegriffene Kugeln aufgenommen werden.
+2. **Typ- und Zustandscheck:** Zuerst wird der getroffene Actor per `Cast To BP_SoundButton` geprüft. Durch den Cast wird sichergestellt, dass entweder die Sequenz mittles `StartSequence` abgespielt wird oder im Falle, dass der Cast failed, die Grab-Logik überprüft wird. Hier wird der getroffene Actor wird per `Cast To BP_NoteBall_Base` geprüft. Über eine `Branch`-Node (`NOT Is Grabbed`) wird sichergestellt, dass nur nicht bereits gegriffene Kugeln aufgenommen werden.
 3. **Referenz speichern:** Die getroffene Kugel wird auf dem Charakter in `Grabbed Ball` gespeichert und `Is Grabbed` auf `true` gesetzt
 4. **An `HoldPoint` heften:** Über `Get Component by Class` (`Static Mesh Component`) wird der Kugel-Mesh ermittelt und per `Attach Component To Component` an `HoldPoint` geheftet (`Location Rule: Snap to Target`, `Rotation Rule: Snap to Target`, `Scale Rule: Keep World`)
 
