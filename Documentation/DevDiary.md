@@ -73,9 +73,8 @@ Added Note Blueprints, added files
 10.12.2026:11:00-16:00 
 Worked on note blueprints, documentation and merged and deleted branches 
 
-
 11.12.2026: 12:00-17:00
-Worked on balls (base, table,), Added NoteSlot, Shaped Room
+Worked on balls (base, table) Added NoteSlot, Shaped Room
 
 12.12.2026: 15:00-22:00
 Worked on grabbing lgic for balls
@@ -107,3 +106,28 @@ added metacharacter
 added ai generated animation to metacharacter
 changed avatars to small samurai
 added cutscene upon completion
+
+
+Fabian 00671265  
+04.12.2026 12:00-16:00  
+added walls and translucent glass for worldbuilding  
+added first version of item spawner  
+added sound files for first items  
+added sounds playing on collision 
+
+12.12.2026 11:30-14:00  
+added NoteDispensers (continuation of item spawner)  
+added color and sounds to NoteBalls 
+
+13.12.2026 8:30-12:30  
+added feature of NoteBalls playing their sound when put into NoteSlots  
+added SoundButton to play the corresponding sequence  
+changed sound files of the NoteBalls  
+added CheckButton for sequence confirmation  
+added functionality for the ComposerConfirm  
+
+14.12.2026 21:00-23:59  
+added basic UI and level menu  
+correction of level setting  
+bug fixes for sound and check button  
+bug fixes for weird spawn points  

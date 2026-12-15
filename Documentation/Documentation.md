@@ -23,7 +23,7 @@
 ### Schritt 6: `BP_CheckButton`, Bestätigen der Auswahl
 * **Actor:** `BP_CheckButton` mit einem `CheckButton` sowie `ButtonType` (`ComposerConfirm`, `GuesserCheck`)
 * **Bestätigen:** Je nach `ButtonType` wird entweder die Auswahl des Composers an einen PlayButton im anderen Raum weitergeleitet oder die Auswahl des Breakers mit der Lösung abgeglichen.
-## Angelegte Assets
+## Wichtige Angelegte Assets
 * `Content/MusicMastermind/Content/Blueprints/ECmajor` (Enum): `C4`, `D4`, `E4`, `F4`, `G4`, `A4`, `H4`, `C5`, `Rest`
 * `Content/MusicMastermind/Content/Blueprints/ESlotFeedbackState` (Enum): `None`, `ExactMatch`, `WrongPosition`, `Absent`
 * `Content/MusicMastermind/Content/Blueprints/FNoteDefinition` (Struct): `NoteType`, `DisplayLabel`, `NoteSound`, `BallMaterial`
@@ -40,6 +40,14 @@
 * **Blueprint `BP_CheckButton`**
 * **Pfad:** `Content/Blueprints/BP_CheckButton`
 * `Content/Blueprints/EButtonType` (Enum): `ComposerConfirm`, `GuesserCheck`
+
+* important `Content/MusicMastermind/Content/Blueprints/` :
+* **Blueprint `BP_DoorButton`**
+*  **Blueprint `BP_Instagram`**
+*  **Blueprint `BP_Lewakas`**
+*  **Blueprint `BP_Piano`**
+* important metahuman `Content\Fab\MetaHuman\Unpacked\Akuma\
+
 
 ### Interaction-Logik im `BP_FirstPersonCharacter` (Schritt 2 und 5)
 
