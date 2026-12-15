@@ -60,4 +60,50 @@
 
 
 
- 
+Florian 12225979:
+18.11.2026:
+Setup Git Repository
+
+20.11.2026: 
+setup git version control on both members
+
+9.12.2026: 16:30-19:00 
+Added Note Blueprints, added files
+
+10.12.2026:11:00-16:00 
+Worked on note blueprints, documentation and merged and deleted branches 
+
+
+11.12.2026: 12:00-17:00
+Worked on balls (base, table,), Added NoteSlot, Shaped Room
+
+12.12.2026: 15:00-22:00
+Worked on grabbing lgic for balls
+implemented server side logic for grabbing, releasing, destroying and spawning the balls
+updated NoteSlot
+
+13.12.2026: 13:00-23:00
+added one-way transparent moving door
+added animations to various buttons
+implemented role assignment and spawn points
+added privilege restriction to DoorButton 
+added note sequence saving feature
+fixed synchronization issue for placing notes as client
+
+14.12.2026: 11:00-24:00
+Fixed Buttons to work client side
+implemented note checking 
+synchronized game logic 
+added a media player for videos
+added dynamically changing text
+added piano with toggleable volume and equalizer
+fixed sznc issues with media player
+added custom NS to piano
+created AI textures for the room
+created ai generated sound for button
+chreated ai generated 3d mesh for room
+created ai generated ambiance music
+added metacharacter
+added ai generated animation to metacharacter
+changed avatars to small samurai
+added cutscene upon completion
